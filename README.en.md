@@ -2,7 +2,7 @@
 
 **A local tool library for multiple AI coding assistants.** Manage Skills, MCP services, scripts and workflows in one place. Use them from the clients where you already work.
 
-[Download the Windows x64 preview](https://github.com/heat-death/AgentTB/releases/download/v0.2.1-preview.1/AgentTB-0.2.1-preview.1-win-x64.zip) · [简体中文](README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Download the Windows x64 preview](https://github.com/heat-death/AgentTB/releases/download/v0.2.1-preview.2/AgentTB-0.2.1-preview.2-win-x64.zip) · [简体中文](README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ![AgentTB's local library with a storyboard Skill, reference assets, a script and a workflow](docs/library.png)
 

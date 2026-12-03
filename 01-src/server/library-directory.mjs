@@ -44,11 +44,75 @@ async function writeOwned(path, key, content) {
 }
 async function shortcuts(jobs) {
   if (!jobs.length || process.platform !== 'win32') return;
-  const source = "$ErrorActionPreference='Stop';[Console]::InputEncoding=[Text.UTF8Encoding]::new($false);$jobs=ConvertFrom-Json ([Console]::In.ReadToEnd());$ws=New-Object -ComObject WScript.Shell;foreach($j in $jobs){$lnk=$ws.CreateShortcut($j.out);$lnk.TargetPath=$j.target;$lnk.WorkingDirectory=$j.working;$lnk.Save()}";
+  // IShellLinkW keeps the complete path even when the Windows system code page cannot encode it.
+  const source = String.raw`$ErrorActionPreference = 'Stop'
+try {
+  $reader = [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.Encoding]::UTF8)
+  $jobs = ConvertFrom-Json ($reader.ReadToEnd())
+  Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+
+[ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+class ShellLinkClass {}
+
+[ComImport, Guid("000214F9-0000-0000-C000-000000000046")]
+[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+interface IShellLinkW {
+    void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder path, int size, IntPtr data, uint flags);
+    void GetIDList(out IntPtr id);
+    void SetIDList(IntPtr id);
+    void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder text, int size);
+    void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
+    void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder dir, int size);
+    void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string dir);
+    void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder args, int size);
+    void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string args);
+    void GetHotkey(out ushort key);
+    void SetHotkey(ushort key);
+    void GetShowCmd(out int command);
+    void SetShowCmd(int command);
+    void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder file, int size, out int index);
+    void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string file, int index);
+    void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string path, uint reserved);
+    void Resolve(IntPtr window, uint flags);
+    void SetPath([MarshalAs(UnmanagedType.LPWStr)] string path);
+}
+public static class AgentTBShortcut {
+    public static void Save(string output, string target, string working) {
+        object instance = new ShellLinkClass();
+        try {
+            IShellLinkW link = (IShellLinkW)instance;
+            link.SetPath(target);
+            link.SetWorkingDirectory(working);
+            ((IPersistFile)instance).Save(output, true);
+        } finally {
+            Marshal.FinalReleaseComObject(instance);
+        }
+    }
+}
+"@
+  foreach ($j in $jobs) { [AgentTBShortcut]::Save($j.out, $j.target, $j.working) }
+} catch {
+  [Console]::Error.WriteLine($_.Exception.GetBaseException().Message)
+  exit 1
+}`;
   const shell = join(process.env.WINDIR, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
   await new Promise((ok, fail) => {
-    const proc = spawn(shell, ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(source, 'utf16le').toString('base64')], { windowsHide: true, stdio: ['pipe', 'ignore', 'ignore'] });
-    proc.on('error', fail); proc.stdin.on('error', fail); proc.on('close', (n) => n === 0 ? ok() : fail(new Error('Windows 文件夹快捷方式生成失败')));
+    const encoded = Buffer.from(source, 'utf16le').toString('base64');
+    const proc = spawn(shell, ['-NoProfile', '-NonInteractive', '-EncodedCommand', encoded], {
+      windowsHide: true, stdio: ['pipe', 'ignore', 'pipe'],
+    });
+    let detail = '';
+    proc.stderr.on('data', chunk => { detail = (detail + chunk).slice(-800); });
+    proc.on('error', fail);
+    proc.stdin.on('error', fail);
+    proc.on('close', code => {
+      if (code === 0) ok();
+      else fail(new Error('Windows 文件夹快捷方式生成失败 (' + code + ') ' + detail.trim()));
+    });
     proc.stdin.end(JSON.stringify(jobs), 'utf8');
   });
 }

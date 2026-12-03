@@ -1,6 +1,6 @@
 {
   "name": "agenttb",
-  "version": "0.2.1-preview.1",
+  "version": "0.2.1-preview.2",
   "private": true,
   "license": "Apache-2.0",
   "repository": "github:heat-death/AgentTB",

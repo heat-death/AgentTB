@@ -2,13 +2,13 @@
 
 **一个本地工具库，给多个 AI 编程助手共用。** 在 AgentTB 管理 Skill、MCP、脚本和工作流，在你常用的客户端里直接描述任务。
 
-[下载 Windows x64 便携预览版](https://github.com/heat-death/AgentTB/releases/download/v0.2.1-preview.1/AgentTB-0.2.1-preview.1-win-x64.zip) · [English](README.en.md) · [使用指南](00-文档/产品文档.md) · [贡献与构建](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
+[下载 Windows x64 便携预览版](https://github.com/heat-death/AgentTB/releases/download/v0.2.1-preview.2/AgentTB-0.2.1-preview.2-win-x64.zip) · [English](README.en.md) · [使用指南](00-文档/产品文档.md) · [贡献与构建](CONTRIBUTING.md) · [更新日志](CHANGELOG.md)
 
 ![AgentTB 工具库，显示按用途分组的分镜 Skill、镜头素材、脚本和工作流](docs/library.png)
 
 ## 先跑通一个离线示例
 
-1. 从[发布页](https://github.com/heat-death/AgentTB/releases/tag/v0.2.1-preview.1)下载文件名含 `win-x64` 的 ZIP，解压到有写入权限的文件夹，双击 `AgentTB.exe`。桌面窗口需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+1. 从[发布页](https://github.com/heat-death/AgentTB/releases/tag/v0.2.1-preview.2)下载文件名含 `win-x64` 的 ZIP，解压到有写入权限的文件夹，双击 `AgentTB.exe`。桌面窗口需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
 2. 打开 **Agents Workflow → 离线分镜清单**。输入一个产品名，保留内置镜头素材，点击 **运行流程**。
 3. 打开运行结果里的 `分镜清单.md`。这一轮依次读取素材、运行本地脚本并写出 Markdown，便携包已带 Node.js。
 
