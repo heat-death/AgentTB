@@ -1,0 +1,28 @@
+.condition-ports { display: grid; gap: 3px; margin-top: 3px; }
+.condition-port {
+  position: relative; padding: 2px 9px; min-height: 19px; display: flex; justify-content: flex-end;
+  align-items: center; border-radius: 4px; background: #3b3d48; color: #edeef4;
+}
+.condition-port.otherwise { background: #473e44; color: #f1d8d8; }
+.condition-port small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.condition-port .graph-handle { right: -12px; }
+.condition-heading { display: flex; gap: 4px 8px; align-items: baseline; flex-wrap: wrap; }
+.condition-heading small, .condition-case-heading small, .condition-connected small { color: var(--muted); }
+.condition-cases { display: grid; gap: 8px; }
+.condition-case, .condition-fallback { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.condition-case-heading { display: flex; align-items: center; min-height: 42px; gap: 3px; padding: 3px 5px 3px 3px; }
+.condition-case-toggle {
+  display: flex; gap: 5px; align-items: center; flex: 1; min-width: 0; padding: 4px 2px; text-align: left;
+  color: inherit; border: 0; background: transparent; cursor: pointer;
+}
+.condition-case-toggle > svg { flex: 0 0 auto; }
+.condition-case-toggle > span { display: grid; min-width: 0; }
+.condition-case-toggle strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.condition-case-toggle small { font-size: 11px; }
+.condition-case-actions { display: flex; align-items: center; gap: 1px; }
+.condition-case-actions .icon-button { width: 28px; height: 29px; }
+.condition-case-body, .condition-fallback { padding: 9px; display: grid; gap: 9px; }
+.condition-case-body { border-top: 1px solid var(--line-soft); }
+.condition-override { align-items: flex-start; color: var(--muted); }
+.condition-connected { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.condition-connected > span { padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; }

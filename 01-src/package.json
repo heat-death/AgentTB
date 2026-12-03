@@ -1,0 +1,32 @@
+{
+  "name": "agenttb",
+  "version": "0.2.1-preview.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": "github:heat-death/AgentTB",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "dev": "node --import ./scripts/workspace-dependencies.mjs scripts/build.mjs && node ../02-产物/23-构建与归档/build/server.mjs --no-browser --port 4173 --data ../02-产物/23-构建与归档/dev-library",
+    "start": "node ../02-产物/23-构建与归档/build/server.mjs --data ../02-产物/23-构建与归档/dev-library",
+    "build": "node --import ./scripts/workspace-dependencies.mjs scripts/build.mjs",
+    "test": "node --import ./scripts/workspace-dependencies.mjs --test tests/*.test.mjs",
+    "release": "node --import ./scripts/workspace-dependencies.mjs scripts/release.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.0.2",
+    "fflate": "0.8.3",
+    "jsonc-parser": "3.3.1",
+    "lucide-react": "1.76.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "smol-toml": "1.9.1",
+    "yaml": "2.9.1",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

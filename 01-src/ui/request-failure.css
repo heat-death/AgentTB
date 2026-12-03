@@ -1,0 +1,9 @@
+.request-failure, .request-history, .request-history-item { display: grid; gap: 8px; }
+.request-failure p, .request-history-item p { margin: 0; }
+.request-detail { margin: 0; display: grid; gap: 4px; font-size: 12px; }
+.request-detail > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; }
+.request-detail dt { color: var(--muted); }
+.request-detail dd { margin: 0; overflow-wrap: anywhere; }
+.request-history-item { border-bottom: 1px solid var(--line); padding: 0 0 14px; }
+.request-history-item .button { justify-self: start; }
+.topbar-problems { flex: none; }

@@ -1,0 +1,38 @@
+.workflow-value-editor, .workflow-value-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  min-width: 0;
+}
+.workflow-value-header, .workflow-value-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.workflow-value-header > strong { font-size: 13px; }
+.workflow-value-header > button { flex: none; font-size: 12px; }
+.workflow-value-editor > button, .workflow-value-editor .workflow-value-add { justify-self: start; }
+.workflow-value-editor .workflow-value-add { min-height: 32px; }
+.workflow-value-editor .workflow-value-type, .workflow-value-insert {
+  min-height: 32px;
+  padding-block: 5px;
+  font-size: 12px;
+}
+.workflow-value-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.workflow-value-item .workflow-value-item { background: var(--paper); }
+.workflow-value-key { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.workflow-value-key input, .workflow-value-item-heading .icon-button { min-height: 32px; }
+.workflow-value-key input { padding-block: 4px; }
+.workflow-value-key span { font-size: 12px; }
+.workflow-value-item-heading .icon-button { width: 30px; flex: none; }
+.workflow-value-item-heading .workflow-value-type { width: 85px; max-width: 48%; padding-inline: 6px; }
+.workflow-value-item-heading > small { flex: 1; min-width: 0; }

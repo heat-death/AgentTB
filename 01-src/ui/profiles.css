@@ -1,0 +1,31 @@
+.profiles-page .page-heading { align-items: center; }
+.profile-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.profile-list { display: grid; gap: 8px; }
+.profile-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; background: var(--surface); }
+.profile-row-main { min-width: 0; display: flex; text-align: left; align-items: center; gap: 12px;
+  padding: 8px; background: transparent; border: 0; border-radius: 8px; }
+button.profile-row-main:hover { background: var(--cyan-tint, var(--accent-soft)); }
+.profile-row-main > .type-icon { flex: none; }
+.profile-row-copy { flex: 1; min-width: 0; display: grid; gap: 5px; overflow-wrap: anywhere; }
+.profile-row-copy p, .profile-row-copy small { color: var(--muted); }
+.profile-row-copy small, .profile-editor small { font-size: 12px; }
+body:has(.profile-editor) .toast { z-index: 29; }
+.profile-editor textarea { min-height: 78px; resize: vertical; }
+.profile-field-group { display: grid; gap: 8px; min-width: 0; }
+.profile-field-group > .text-button { justify-self: start; }
+.profile-references { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.profile-references li { min-width: 0; max-width: 100%; display: flex; align-items: center; gap: 4px;
+  padding-left: 8px; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--paper); }
+.profile-ref-link { min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.profile-ref-link svg { flex: none; }
+.profile-references .icon-button { flex: none; width: 28px; height: 28px; }
+.profile-missing { padding-block: 5px; color: var(--danger); }
+.profile-harnesses { min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+.profile-harnesses legend { padding-inline: 5px; font-weight: 650; }
+.profile-harnesses p { margin: 0 0 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 480px) {
+  .profiles-page .page-heading { gap: 8px; flex-wrap: wrap; }
+  .profile-row-main { gap: 7px; }
+  .profile-row { gap: 3px; padding: 5px; }
+}

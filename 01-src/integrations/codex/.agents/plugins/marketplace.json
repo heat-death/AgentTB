@@ -1,0 +1,20 @@
+{
+  "name": "agenttb-local",
+  "interface": {
+    "displayName": "AgentTB 本地工具箱"
+  },
+  "plugins": [
+    {
+      "name": "agenttb",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agenttb"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

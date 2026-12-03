@@ -1,0 +1,144 @@
+.flow-gallery-search {
+  display: flex;
+  margin-top: 12px;
+}
+.flow-gallery-search .search {
+  max-width: 320px;
+  width: 100%;
+}
+.flow-gallery > .flow-card-entry {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.flow-gallery > .flow-card-entry:hover {
+  border-color: #b0b1bb;
+  transform: translateY(-2px);
+}
+.flow-card-entry > .flow-card {
+  flex: 1;
+  border: 0;
+  border-radius: 11px 11px 0 0;
+  box-shadow: none;
+  background: transparent;
+}
+.flow-card-entry > .flow-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+.flow-card-entry .flow-card-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.flow-card-entry .flow-card-details > svg {
+  flex-shrink: 0;
+}
+.flow-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line-soft);
+}
+.flow-card-actions .button {
+  background: transparent;
+  border-color: transparent;
+  min-height: 32px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+.flow-card-actions .flow-card-remove {
+  margin-inline-start: auto;
+}
+.flow-card-actions .flow-card-remove:hover, .step-card-actions .step-delete:hover {
+  color: var(--danger);
+}
+.graph-node-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+}
+.graph-node-title strong {
+  min-width: 0;
+  padding-block: 2px;
+}
+.graph-node-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.graph-node-actions .icon-button, .graph-edge-actions .icon-button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  color: #e0e1eb;
+  border: 1px solid #51535e;
+  background: #393b45;
+}
+.graph-node-actions .icon-button svg, .graph-edge-actions .icon-button svg { width: 13px; height: 13px; }
+.graph-node-actions .icon-button:hover, .graph-edge-actions .icon-button:hover {
+  color: #fff;
+  background: #515361;
+}
+.graph-node-actions .icon-button:last-child:hover, .graph-edge-actions .icon-button:hover {
+  color: #ffc8bd;
+  border-color: #aa736c;
+  background: #664245;
+}
+.graph-edge-actions {
+  position: absolute;
+  pointer-events: all;
+  margin-top: -4px;
+}
+.node-outline .node-search {
+  min-height: 35px;
+  margin-bottom: 5px;
+}
+.step-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.step-card-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 2px;
+}
+.step-title-form, .step-output-add {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.step-title-form .icon-button {
+  flex-shrink: 0;
+}
+.step-title-form input {
+  min-width: 48px;
+}
+.step-output-add {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.step-output-add .field { flex: 1 0 min(175px,100%); }
+.flow-detail-purposes > summary {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-gallery > .flow-card-entry:hover {
+    transform: none;
+  }
+}

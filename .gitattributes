@@ -1,0 +1,2 @@
+* text=auto eol=lf
+01-src/design/licenses/*.txt -text -whitespace

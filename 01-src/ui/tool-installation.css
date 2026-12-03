@@ -1,0 +1,72 @@
+.component-declarations {
+  display: grid;
+  gap: 5px;
+}
+.component-declarations small {
+  color: #58646d;
+}
+.component-declarations ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.component-panel summary,
+.install-panel summary,
+.component-subtree summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.component-panel > .form-stack,
+.install-panel > .form-stack,
+.component-subtree > .form-stack {
+  margin-top: 12px;
+}
+.component-tree {
+  list-style: none;
+  padding: 0 0 0 13px;
+  margin: 0;
+  border-left: 2px solid #97b8c8;
+}
+.component-tree > li {
+  padding: 7px 0 9px 6px;
+}
+.component-line,
+.location-record {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.component-line > div,
+.location-record > div,
+.install-preview {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.component-line small,
+.location-record small,
+.install-preview small {
+  color: var(--muted, #52616a);
+}
+.component-tree .wrap-actions {
+  margin-top: 5px;
+}
+.install-panel code,
+.install-preview code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.install-preview,
+.location-record {
+  padding: 10px 12px;
+  border: 1px solid #d9e2e7;
+  border-radius: 8px;
+}
+.component-subtree {
+  margin-top: 8px;
+}
+.install-panel input:not([type='checkbox']),
+.install-panel select,
+.component-panel select {
+  max-width: 100%;
+}

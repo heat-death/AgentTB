@@ -1,0 +1,15 @@
+{
+  "name": "agenttb",
+  "version": "1.0.0",
+  "description": "在当前任务中查找、比较和调用本机 AgentTB 的工具。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AgentTB",
+    "shortDescription": "查找和取用本地工具",
+    "longDescription": "按任务检索已授权的工具、资料和工作流，仅在选中候选后加载详情。",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "通过 AgentTB 查找适合当前任务的工具。"
+    ]
+  }
+}
